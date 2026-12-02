@@ -6,6 +6,7 @@ const routes: { path: string; priority: number; changeFrequency: "monthly" | "ye
   { path: "/", priority: 1, changeFrequency: "monthly" },
   { path: "/about", priority: 0.8, changeFrequency: "yearly" },
   { path: "/programs", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/gallery", priority: 0.6, changeFrequency: "monthly" },
   { path: "/membership", priority: 0.9, changeFrequency: "monthly" },
   { path: "/donate", priority: 0.9, changeFrequency: "monthly" },
   { path: "/donate/impact", priority: 0.7, changeFrequency: "monthly" },
