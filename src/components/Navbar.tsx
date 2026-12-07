@@ -7,21 +7,23 @@ import { cn } from "@/lib/utils";
 import { Menu, X, ChevronDown } from "lucide-react";
 import LogoMark from "@/components/LogoMark";
 
-// Every route in src/app is reachable from here. Membership and Donate each own
-// a sub-page, so they group rather than sitting flat — eight top-level items
-// overflowed the bar below about 900px and read as clutter above it.
+// Every route in src/app is reachable from here. Programs, Membership and
+// Donate each own a sub-page, so they group rather than sitting flat — eight
+// top-level items overflowed the bar below about 900px and read as clutter
+// above it.
 //
-// SEVEN IS NOW THE COUNT, and it is close to the ceiling. Gallery was added as
-// a top-level item rather than folded under another heading because it is a
-// destination in its own right, not a sub-page of one.
+// SIX IS NOW THE COUNT. Gallery was briefly a top-level item, on the reasoning
+// that it is a destination in its own right rather than a sub-page of one;
+// PMAFI moved it under Programs on 2026-12-07. The grouping is defensible on
+// its own terms — the gallery is largely a record of the programmes being
+// funded — and it buys back the width the seventh item was spending.
 //
-// AN EIGHTH ITEM, OR A LABEL LONGER THAN "Gallery", HAS TO BE CHECKED AT BOTH
-// 1024px AND 1280px — not at desktop width, where everything always fits. The
-// two are tight for different reasons and neither implies the other: at lg the
-// links appear but the Foundation's full name is hidden (`lg:hidden xl:block`
-// below), while at exactly xl the name returns AND the gap widens to gap-8.
-// Seven items leave roughly 175px of slack at each, so both are comfortable
-// today; it is the pair that has to stay comfortable, not either alone.
+// A SEVENTH ITEM, OR A LABEL LONGER THAN "Membership", HAS TO BE CHECKED AT
+// BOTH 1024px AND 1280px — not at desktop width, where everything always fits.
+// The two are tight for different reasons and neither implies the other: at lg
+// the links appear but the Foundation's full name is hidden (`lg:hidden
+// xl:block` below), while at exactly xl the name returns AND the gap widens to
+// gap-8. It is the pair that has to stay comfortable, not either alone.
 //
 // The board is the one route-like thing absent by design: it is a section of
 // /about (/about#board), not a route.
@@ -34,8 +36,17 @@ interface NavLink {
 const links: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Programs", href: "/programs" },
-  { label: "Gallery", href: "/gallery" },
+  {
+    label: "Programs",
+    href: "/programs",
+    children: [
+      // The parent page repeated first, as Membership and Donate both do —
+      // otherwise the only way to reach /programs is the group header, which
+      // on touch opens the menu rather than following the link.
+      { label: "Our Programs", href: "/programs" },
+      { label: "Gallery", href: "/gallery" },
+    ],
+  },
   {
     label: "Membership",
     href: "/membership",
