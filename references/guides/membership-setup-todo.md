@@ -19,7 +19,7 @@ The `/membership` page is built and working, but it runs on **mock data** and a
 - `src/lib/members.ts` now reads the private members sheet server-side via the
   **Google Sheets API + service account** (zero extra npm deps; JWT signed with
   Node `crypto`). Columns read in order: **Name, Email, Category, Status**.
-- Sheet generator: `references/members-sheet.gs`.
+- Sheet generator: `references/apps-script/members-sheet.gs`.
 - Members are matched by **email**, so everyone must be registered under the
   email they'll type in.
 - PRIVACY: the whole roster never reaches the browser — the server matches one
@@ -29,13 +29,13 @@ The `/membership` page is built and working, but it runs on **mock data** and a
   the service account, env vars set in `.env.local` AND in Vercel Production,
   and a production deploy made. Verified end-to-end on
   https://pmafi.vercel.app/membership — a real Active member renders correctly.
-- Env vars (the three, steps in **`references/membership-env-setup.md`**):
+- Env vars (the three, steps in **`references/guides/membership-env-setup.md`**):
   `MEMBERS_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`,
   `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY` (+ optional `MEMBERS_SHEET_RANGE`).
 
 ### 2. Membership application form — DONE
 - A dedicated PMAFI application form was generated (Apps Script in
-  `references/membership-application-form.gs`) and wired into
+  `references/apps-script/membership-application-form.gs`) and wired into
   `APPLICATION_FORM_URL` in **`src/app/membership/page.tsx`**.
 - Public link:
   `https://docs.google.com/forms/d/e/1FAIpQLScCtlvJRRyJoIFpyBfn8co6qVLDd1GnfV4x6m4dJeYvtE8GBQ/viewform`
@@ -55,12 +55,12 @@ The `/membership` page is built and working, but it runs on **mock data** and a
   **Member Since** blank for every applicant — which is why every digital member
   ID omitted the PMA class line and fell back to the download date. It now
   writes both (E from the form's PMA class question, F as the year they joined).
-- Script + install steps: **`references/membership-autoadd.gs`** (paste into the
+- Script + install steps: **`references/apps-script/membership-autoadd.gs`** (paste into the
   form's Apps Script editor, set `MEMBERS_SHEET_ID`, add an installable
   "On form submit" trigger, authorize).
 - Site changes (done): `members.ts`, `actions.ts`, and `MembershipCheck.tsx` now
   render a third status, **Pending** ("application received — pending payment").
-- Roster: run `updateStatusDropdown()` in `references/members-sheet.gs` once so
+- Roster: run `updateStatusDropdown()` in `references/apps-script/members-sheet.gs` once so
   column D accepts "Pending Verification" (it keeps "Pending Payment" valid too).
 - Lifecycle: applicant pays → submits form with receipt → auto-added as Pending
   Verification → staff verify the receipt + confirm category → staff set Status
@@ -113,7 +113,7 @@ Consequence: **fill the content sheet in BEFORE publishing the form.** Until it
 has values, the site shows no figures, so the form would be sending applicants
 to a page that cannot tell them what to pay.
 
-**Still to do on the form** (`references/membership-application-form.gs`):
+**Still to do on the form** (`references/apps-script/membership-application-form.gs`):
 1. Run the generator to create the form.
 2. **Add the "Proof of payment" file-upload question BY HAND.** Apps Script has
    no `addFileUploadItem()` and `setRequireLogin()` is deprecated, so this step
@@ -190,8 +190,8 @@ receipt links are never extracted, so they cannot reach the browser.
   in it and lookups stop working — the site reports a service error rather than
   telling every member they are not registered, but it is still broken.
 - Deleting a response deletes the member.
-- `references/membership-autoadd.gs` and the roster generator in
-  `references/members-sheet.gs` are **no longer used**. They are kept only for
+- `references/apps-script/membership-autoadd.gs` and the roster generator in
+  `references/apps-script/members-sheet.gs` are **no longer used**. They are kept only for
   reference if the separate-roster design is ever revived.
 
 ## Admin runbook — verifying a payment
@@ -252,8 +252,8 @@ type that is not recognised still fails safe to Lapsed, granting nothing.
 - `src/app/membership/actions.ts` — server action (`"use server"`)
 - `src/app/membership/MembershipCheck.tsx` — the client check form (3 result states)
 - `src/app/membership/page.tsx` — the page + `APPLICATION_FORM_URL`
-- `references/membership-autoadd.gs` — form-submit script: auto-add as Pending
-- `references/members-sheet.gs` — roster generator + Status-dropdown updater
+- `references/apps-script/membership-autoadd.gs` — form-submit script: auto-add as Pending
+- `references/apps-script/members-sheet.gs` — roster generator + Status-dropdown updater
 
 ## Open questions for the client (also in client-questions-email.md)
 - **Membership dues per category + bank/GCash details** — the only thing

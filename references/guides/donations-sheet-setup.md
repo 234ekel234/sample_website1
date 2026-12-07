@@ -14,7 +14,7 @@ the Reference column has a rule that is easy to get wrong under time pressure.
    the one holding the membership form's responses. The donation log belongs
    here, beside it, and **not** in the staff-editable content sheet, which is
    shared more widely.
-2. **Extensions → Apps Script**, paste in `references/donations-sheet.gs`, save.
+2. **Extensions → Apps Script**, paste in `references/apps-script/donations-sheet.gs`, save.
 3. Run `setUpDonationsTab` once and approve the permission prompt.
 4. Reload the spreadsheet — a **PMAFI** menu appears, carrying
    *Generate reference for selected cells*.
@@ -174,7 +174,7 @@ look up their own giving at all, and the gift you just logged is invisible to
 the person who made it.
 
 Template, with the checks to run first and the wording never to use:
-**`references/donation-acknowledgment-email.md`**
+**`references/emails/donation-acknowledgment-email.md`**
 
 Then set Status to `Acknowledged`, so the donor sees that it happened.
 

@@ -106,7 +106,7 @@ in August 2026. The roster is now the union of two tabs:
 Both are read through the same header-based mapper, so the manual tab needs
 only headers containing "name", "email", "category", "status", "pma class" and
 "timestamp" — column order is its own business. A missing tab is not an error.
-Template: `references/manual-members-sheet.tsv`.
+Template: `references/sheets/manual-members-sheet.tsv`.
 
 **A card can be had from a name, and the name tab is the one that opens.**
 `/membership/id` accepts a full name or an email; `/membership` accepts either
@@ -200,7 +200,7 @@ nothing is automated.
 One spreadsheet, `PMAFI Website Content`, with five tabs. Everything falls back
 to shipped content if a tab is empty or the sheet is briefly unreachable, so a
 mistake shows stale content rather than an empty page. Staff guide:
-`references/content-sheet-setup.md`.
+`references/guides/content-sheet-setup.md`.
 
 | Tab | Drives | Notes |
 |---|---|---|

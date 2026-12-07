@@ -180,7 +180,7 @@ the bottom — read **"Before you publish"** first, especially the email part.
    address, profession, motivation — should stay in the form's own response
    sheet: holding them in the roster is personal data with no purpose.
    When you approve an applicant, copy their Email + Name into that members sheet
-   and set Category + Status. (See `references/membership-setup-todo.md`.)
+   and set Category + Status. (See `references/guides/membership-setup-todo.md`.)
 
 5. **Get the share link.** Click **Send → link (🔗) → Shorten URL** to get a
    `https://forms.gle/...` link. Send me that link and I'll replace the

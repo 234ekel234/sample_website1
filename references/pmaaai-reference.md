@@ -50,4 +50,4 @@ Contact (useful — likely confirms PMAFI's open "official address" question):
 ## Status note
 Most page content/photos and final sign-off are pending on PMAFI's side (Board
 approval needed). These notes are for when those materials arrive — see
-`references/progress-update-email.md` for the open items.
+`references/emails/progress-update-email.md` for the open items.

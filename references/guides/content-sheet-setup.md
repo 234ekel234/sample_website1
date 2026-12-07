@@ -127,7 +127,7 @@ than beside the wrong face.
 ### The correction form (`form.correction`)
 
 Paste the public link to the **"Correct my membership record"** form
-(`references/correction-form.gs`) here and the digital member ID page offers
+(`references/apps-script/correction-form.gs`) here and the digital member ID page offers
 *"Request a correction"* to a member whose name is recorded wrongly. Leave it
 blank and the control is hidden entirely — no dead link, same as
 `form.donation`.
@@ -146,7 +146,7 @@ true.
 ### The donation form (`form.donation`)
 
 Paste the public link to the **"Tell us about your donation"** form
-(`references/donation-form.gs`) here and step 3 of *Making Your Donation*
+(`references/apps-script/donation-form.gs`) here and step 3 of *Making Your Donation*
 changes from *"email us your details"* to a button. Leave it blank and the page
 keeps the email instruction — which is what it has always said, so an unset key
 is not a gap.
@@ -389,7 +389,7 @@ which of them are public.
 | C | `Date` | no | Newest appear first; undated ones sit at the end |
 | D | `Published` | **yes** | `Yes` to show it. Anything else keeps it private |
 
-Seed file: `references/donation-photos-sheet.tsv`.
+Seed file: `references/sheets/donation-photos-sheet.tsv`.
 
 ### Adding a photograph
 
@@ -445,7 +445,7 @@ exist yet** — create it and `/gallery` fills in; until then that page says
 
 Same four columns as `Donation Photos`, read by the same code, so everything in
 that section applies here too — including the sharing step and the checks before
-publishing. Seed file: `references/gallery-sheet.tsv`.
+publishing. Seed file: `references/sheets/gallery-sheet.tsv`.
 
 ### Columns
 
@@ -512,7 +512,7 @@ deliberate.
 
 ### Seeding it
 
-`references/chairs-sheet.tsv` holds the 161 chairs from the 2025 annual report
+`references/sheets/chairs-sheet.tsv` holds the 161 chairs from the 2025 annual report
 with the header row. File → Import → Upload → *Replace current sheet* with the
 `Chairs` tab active, separator Tab.
 

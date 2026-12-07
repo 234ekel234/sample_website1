@@ -98,13 +98,13 @@ its own address instead of the free `pmafi.vercel.app`.
 - Online application form, wired into the site.
 - Auto-add applicants as *Pending Payment*.
 
-**⏳ Needs client input (not code)** — see `references/membership-dues-email.md`
+**⏳ Needs client input (not code)** — see `references/emails/membership-dues-email.md`
 - Dues amount per category (Regular / Associate / Affiliate).
 - Who issues invoices, and how.
 - Payment channels (bank / GCash / etc.) + how members send proof.
 - Renewal cadence (what makes a membership *lapse*).
 - Final confirmations: official logo/seal, contact details, board credentials,
-  donation channels (see `references/client-questions-email.md`).
+  donation channels (see `references/emails/client-questions-email.md`).
 
 ---
 

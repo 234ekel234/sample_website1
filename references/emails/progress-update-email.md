@@ -2,7 +2,7 @@
 
 Email to PMAFI (addressed "Sir") sharing the live site, summarizing what's done,
 and listing what's still needed to finalize. Reply-inline so the client can
-answer under each item. Companion to `references/membership-dues-email.md`
+answer under each item. Companion to `references/emails/membership-dues-email.md`
 (dues/payment questions) — can be sent separately or combined.
 
 - **Live site:** https://pmafi.vercel.app/
@@ -61,7 +61,7 @@ Tusi
 - **Pages currently built:** Home, About, Programs, Board of Trustees,
   Membership, Contact. (Plus a `noindex` internal Proposal page.)
 - **Could be combined** with the dues/payment questions in
-  `references/membership-dues-email.md` into a single email if preferred.
+  `references/emails/membership-dues-email.md` into a single email if preferred.
 - **Stale items to fix before launch** (not for the client email): leftover
   "Tusi Solutions" page titles on Contact/Services/Products/Order; unused
   Services/Products/Order pages; temporary Proposal link in the navbar.

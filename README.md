@@ -107,7 +107,7 @@ MEMBERS_SHEET_RANGE=
 ```
 
 `.env.example` documents all ten with what breaks when each is unset. See
-`references/membership-env-setup.md` for credential setup.
+`references/guides/membership-env-setup.md` for credential setup.
 
 ---
 
@@ -179,7 +179,7 @@ public, so allowing one to mint a card would make the credential forgeable by
 anyone who can read. They are separate server actions so the ID path has no
 name branch to reach.
 
-See `references/membership-setup-todo.md` for setup and the admin runbook.
+See `references/guides/membership-setup-todo.md` for setup and the admin runbook.
 
 ---
 
@@ -195,7 +195,7 @@ handover is a person, and the docs say so where it matters.
 3. Staff match the report against the bank or GCash statement
 4. Staff add a row to the **`Donations`** tab and mint a reference with
    **PMAFI → Generate reference**, then email the acknowledgment
-   (`references/donation-acknowledgment-email.md`)
+   (`references/emails/donation-acknowledgment-email.md`)
 5. The donor looks it up at `/donate/status` with their **email + reference**
 
 ### Two donation tabs, one private spreadsheet
