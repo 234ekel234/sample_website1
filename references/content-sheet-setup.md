@@ -437,6 +437,47 @@ appear, and the explanation goes to a server log nobody is watching.
 Note that even with names, dropping a file into the folder publishes nothing. A
 row still has to name it, caption it and tick `Published` — see above for why.
 
+## The "Gallery" tab — the photographs on /gallery
+
+Also in the **same spreadsheet**, on a tab named **`Gallery`**. **It does not
+exist yet** — create it and `/gallery` fills in; until then that page says
+"Photographs are on their way" and shows nothing else.
+
+Same four columns as `Donation Photos`, read by the same code, so everything in
+that section applies here too — including the sharing step and the checks before
+publishing. Seed file: `references/gallery-sheet.tsv`.
+
+### Columns
+
+| Column | Header | Required | Notes |
+|---|---|---|---|
+| A | `Photo` | **yes** | The Drive **share link**, or a path to an image already on the site |
+| B | `Caption` | **yes** | One sentence, and **also the alt text** a blind visitor hears |
+| C | `Date` | no | Newest first; undated ones sit at the end |
+| D | `Published` | **yes** | `Yes` to show it. Anything else keeps it private |
+
+### Three things that differ from the donation gallery
+
+- **Several frames of one occasion are welcome here.** The home page band shows
+  each occasion once, because nine cards stand in for the Foundation's whole
+  year. This page is the one where the extra angles belong — the Board's annual
+  visit can run six frames.
+- **No caption names the people in the photograph.** These are serving officers
+  at official occasions; naming faces turns an event photograph into a published
+  record of a named individual, which is not PMAFI's to publish for them. Say
+  what is happening, not who is in it.
+- **Use a date only if it is legible inside the frame** — on a banner, a
+  backdrop, a certificate. The camera information is stripped from every file,
+  so there is no other trustworthy source, and a frame with nothing legible runs
+  undated rather than plausibly dated.
+
+### This is the tab worth typing file names for
+
+Because this gallery grows without a natural limit, it is the one where
+`DRIVE_PHOTOS_FOLDER_ID` pays for itself — staff type `drill-team.jpg` instead
+of pasting a link. See the end of the `Donation Photos` section. Until it is
+switched on, **type a link, not a name.**
+
 ## The "Chairs" tab — the roll of endowed professorial chairs
 
 Also in the **same spreadsheet**, on a tab named **`Chairs`**. It fills the

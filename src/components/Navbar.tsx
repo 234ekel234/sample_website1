@@ -11,6 +11,18 @@ import LogoMark from "@/components/LogoMark";
 // a sub-page, so they group rather than sitting flat — eight top-level items
 // overflowed the bar below about 900px and read as clutter above it.
 //
+// SEVEN IS NOW THE COUNT, and it is close to the ceiling. Gallery was added as
+// a top-level item rather than folded under another heading because it is a
+// destination in its own right, not a sub-page of one.
+//
+// AN EIGHTH ITEM, OR A LABEL LONGER THAN "Gallery", HAS TO BE CHECKED AT BOTH
+// 1024px AND 1280px — not at desktop width, where everything always fits. The
+// two are tight for different reasons and neither implies the other: at lg the
+// links appear but the Foundation's full name is hidden (`lg:hidden xl:block`
+// below), while at exactly xl the name returns AND the gap widens to gap-8.
+// Seven items leave roughly 175px of slack at each, so both are comfortable
+// today; it is the pair that has to stay comfortable, not either alone.
+//
 // The board is the one route-like thing absent by design: it is a section of
 // /about (/about#board), not a route.
 interface NavLink {
@@ -23,6 +35,7 @@ const links: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Programs", href: "/programs" },
+  { label: "Gallery", href: "/gallery" },
   {
     label: "Membership",
     href: "/membership",

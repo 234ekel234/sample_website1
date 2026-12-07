@@ -37,6 +37,7 @@ since August is resolved.
 | `/` | ✅ hero, pillars, programs, impact, **the Chairman's and President's messages**, news, **PMAFI's adopted Mission and Vision**, **a six-photo "Foundation at Work" band**, CTA |
 | `/about` | ✅ story, mission, vision, values, **Board of Trustees** (`#board`) |
 | `/programs` | ✅ plus **the roll of endowed chairs**, read from the `Chairs` tab |
+| `/gallery` | ⏳ **built, waiting on the `Gallery` tab and the Drive folder.** Renders an honest empty state until a row is published. In the main nav as a 7th top-level item. Unlike the home page's band, it admits **several frames of one occasion** |
 | `/membership` | ✅ status check by email **or name**, apply, ₱3,000 published, and the **28 classes at 100% membership** |
 | `/membership/id` | ✅ digital ID generator, gated behind the membership check — **by name or by email, name first** — plus prompts to correct a name or update contact details |
 | `/membership/annual-meeting` | ✅ **the 5 March 2027 Notice of Annual Membership Meeting and Election of Trustees**, as text — key-dates table plus the notice verbatim. Omits the Zoom credentials, the staff phone numbers and the signature; `annual-meeting.test.ts` fails if any returns. **Delete the page and the lib after the meeting**, with the news row |
@@ -208,6 +209,7 @@ mistake shows stale content rather than an empty page. Staff guide:
 | `Fund updates` | `/donate/impact` and the updates shown in a donor's own lookup | |
 | `Chairs` | The roll of endowed chairs on `/programs` | One column. There is deliberately no place to put an amount |
 | `Donation Photos` | The gallery on `/donate/impact` | Staff paste a Drive **share link**. Caption is required — it is the alt text. `Published` must be ticked, so a cheque showing a donor's name beside an amount cannot reach the web by drag-and-drop. File-name lookup exists but is deliberately off — see `DRIVE_PHOTOS_FOLDER_ID` |
+| `Gallery` | `/gallery` | **Not yet created.** Same four columns and same reader as `Donation Photos` (both go through `src/lib/photo-sheet.ts`). Intended to be used with file names rather than links, since it is the tab that makes `DRIVE_PHOTOS_FOLDER_ID` worth setting |
 | `FAQ` | The assistant's answer set | |
 
 The FAQ assistant is a floating widget on every page — keyword matching with a
@@ -441,7 +443,7 @@ resets on a cold start. It stops realistic abuse, not a determined attacker.
 | `NEXT_PUBLIC_GA_ID` | — | ✅ | Google Analytics. Also switches the cookie notice on: unset means no tracker and therefore nothing to ask about, which is why the notice never appears in local development. To see it, run with `NEXT_PUBLIC_GA_ID=G-TEST123456 npm run dev` |
 | `MEMBERS_SHEET_RANGE` | — | — | optional; defaults to `Membership Applications!A1:Z` |
 | `MANUAL_MEMBERS_RANGE` | — | — | optional; defaults to `Manual Members!A1:Z`. A missing tab is not an error |
-| `DRIVE_PHOTOS_FOLDER_ID` | — | — | **deliberately unset.** Would let staff type `handover.jpg` instead of pasting a share link, but needs the Drive API enabled and the folder shared with the service account — roughly ten minutes of setup that only pays off past ~40 photographs. PMAFI chose links (2026-08-31). The resolver is built and tested; setting this variable is the only switch, and existing link rows keep working |
+| `DRIVE_PHOTOS_FOLDER_ID` | — | — | **unset, and now worth setting.** Lets staff type `handover.jpg` instead of pasting a share link. PMAFI chose links on 2026-08-31 because the setup "only pays off past ~40 photographs" and there were eight; `/gallery` changes that arithmetic. Needs the Drive API enabled, the folder shared with the service account as Viewer, **and the folder set to "anyone with the link can view"** — without that last one a visitor's browser is refused the image and the grid renders grey boxes. The resolver is built and tested; this variable is the only code-side switch, and existing link rows keep working |
 | `DONATIONS_SHEET_ID` | — | — | optional; falls back to `MEMBERS_SHEET_ID` |
 | `DONATIONS_SHEET_RANGE` | — | — | optional; defaults to `Donations!A2:G`. **The donation log is read by column position, not by header** — unlike the roster — so this must match the tab's actual layout. Changing it is how you cope if a column is ever inserted |
 | `RESEND_API_KEY` | ❌ | ❌ | emailed giving summaries. Unset, so the emailed-summary control is hidden rather than offered and failing |
