@@ -73,8 +73,21 @@ export default function Hero() {
       {/* Overall navy multiply. Deliberately light: it darkens the wall enough
           to seat the section in the site's palette without washing the stone
           out to a flat tint. The scrim below is what actually protects the
-          type. */}
-      <div className="pointer-events-none absolute inset-0 bg-[#0a1628]/35" />
+          type.
+
+          WAS /35, NOW /15. This layer covers the WHOLE frame, so at /35 the
+          crest was being dimmed twice on the left — once here, once by the
+          scrim — and once on the right, where there is no type to protect and
+          therefore nothing to gain. The wall is flat stone and large
+          letterforms, and that carving is the only reason this photograph works
+          where earlier event frames failed; at /35 it was reading as a
+          silhouette. Every bit of the gain from thinning it lands on the right
+          of the frame, which is why the headline's contrast is unaffected and
+          the scrim below did not have to move.
+
+          Do not take it to 0. The wall is warm and bright at full strength, and
+          the section stops reading as part of the site's navy palette. */}
+      <div className="pointer-events-none absolute inset-0 bg-[#0a1628]/15" />
 
       {/* The scrim is a GRADIENT, not a panel. A hard-edged block behind the
           text leaves a seam running down the photograph; an eased left-to-right

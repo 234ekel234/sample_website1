@@ -174,10 +174,21 @@ else → `Lapsed` (fail-safe — it never grants standing).
 ### Two lookups, deliberately separate
 
 `/membership` accepts an **email or a name**. `/membership/id`, which mints a
-card bearing the Foundation's seal, accepts an **email only** — names are
-public, so allowing one to mint a card would make the credential forgeable by
-anyone who can read. They are separate server actions so the ID path has no
-name branch to reach.
+card bearing the Foundation's seal, **also accepts a name** — PMAFI settled this
+on 2026-09-19, because most of the roster cannot say which address the
+Foundation holds for them and about half of it was typed in by staff, so leading
+with the email locked out exactly the members least able to guess it. The
+accepted cost is that names are public, so the card is forgeable by anyone who
+can read one; the mitigation is that it has always been stamped `as of <date>`,
+making it a dated assertion rather than a standing credential.
+
+They remain **separate server actions**, and that is load-bearing: the status
+check blanks the email and withholds the class year, while the ID path must
+return class and joining year because the card prints them. One function with a
+caller-supplied mode is exactly how the status check would quietly acquire the
+ID path's disclosures. Both name paths are rate-limited per client address and
+answer `ambiguous` rather than guessing — and an ambiguous name gets a
+class-year follow-up, never a list of candidates.
 
 See `references/guides/membership-setup-todo.md` for setup and the admin runbook.
 
@@ -237,23 +248,35 @@ it every submission errors, and a donor reads that as the gift having been lost.
 
 ## Pending Items (awaiting PMAFI)
 
+Still outstanding:
+
 | # | Item | Where it's used |
 |---|---|---|
-| 1 | Official PMAFI logo/seal (PNG/SVG, transparent bg) | Site-wide |
-| 2 | Official email address | Contact page, Footer, FloatingChat |
-| 3 | Official phone number | Contact page, FloatingChat |
-| 4 | Office address (Fort del Pilar or Camp Aguinaldo?) | Footer |
-| 5 | Facebook page URL | Footer, FloatingChat |
-| 6 | Instagram page URL (if any) | Footer |
-| 7 | Bank transfer details (bank, account name, number) | Donate page |
-| 8 | GCash / e-wallet number | Donate page |
-| 9 | BIR donee institution confirmation | Donate page |
-| 10 | **Membership dues per category** (Regular / Associate / Affiliate) — the join flow asks applicants to email for the figures until these land | Membership page |
-| 11 | ~~Who issues invoices and how~~ — obsolete, the flow no longer invoices | — |
-| 12 | Chairman's actual message | Home page |
-| 13 | Real news / upcoming events | Home page |
-| 14 | High-res board member photos (if available) | Board page |
-| 15 | Board credential review and confirmation | Board page |
+| 1 | Official phone number | Contact page |
+| 2 | Instagram page URL (if any) | Footer |
+| 3 | BIR donee institution confirmation — **no page may claim tax-deductibility until it lands** | Donate page |
+| 4 | Chairman's and President's actual messages — both currently fabricated placeholders | Home page |
+| 5 | Real news / upcoming events | Home page |
+| 6 | Office address — Fort del Pilar or the PMA Alumni Center? | Footer |
+| 7 | Finance-team contact (`finance.*`) — falls back to the general inbox, so a major-gift enquiry currently lands there | Donate page |
+| 8 | Board credential review and confirmation | `/about#board` |
+
+Resolved since this list was written:
+
+| Item | Outcome |
+|---|---|
+| Membership dues | **₱3,000 one-time lifetime, all categories** (2026-08-17) |
+| Bank transfer details | Metrobank, `PMA Foundation Inc or PMAFI`, `0223002800705` |
+| GCash | Maribel Galano, `09173270229` |
+| Official email address | `PMAFI_PMA@yahoo.com` |
+| Facebook page URL | Confirmed 2026-12-08 — footer icon is live |
+| Official logo/seal | In use site-wide |
+| Board member photos | Supplied across three client photo drops |
+| ~~Who issues invoices~~ | Obsolete — the flow no longer invoices |
+
+Because bank and GCash details are now held, `hasPaymentDetails()` returns true
+and both `/donate` and `/membership` print the figures. **Copy that still tells
+a visitor to email for bank details is stale, not cautious.**
 
 ---
 

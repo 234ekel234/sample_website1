@@ -77,13 +77,20 @@ website, and looking yourself up tells you nothing about anybody else.
 
 ## Getting your digital member ID
 
-Once your membership shows as confirmed, you can create a digital PMAFI ID card:
+You can create a digital PMAFI ID card:
 
 1. Go to **www.pmafi.org/membership/id**
-2. Enter the same email address on your membership
+2. Look yourself up — **your name or your email address**, whichever you are
+   surer of
 3. Add a photo
 4. Download the card and keep it on your phone
 
 Your name, category, standing and PMA class come from the Foundation's own
-records, so the card always matches them. Your photo never leaves your device —
-it is not uploaded or stored anywhere.
+records rather than from anything you type, so the card always matches them.
+A lapsed member still gets a card — it simply says so.
+
+**Your photo is never uploaded.** The card is assembled on your own device and
+downloaded straight to it; no photograph is ever sent to PMAFI or to anybody
+else. The photo is, however, **kept in your browser on that device**, so you do
+not have to upload it again next time. If you are on a shared or public
+computer, use the **"Forget my photo"** button on the page when you are done.

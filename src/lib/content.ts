@@ -253,7 +253,18 @@ const FALLBACK: SiteContent = {
     address: "Fort del Pilar, Baguio City, Philippines",
   },
   social: {
-    facebook: "",
+    // PMAFI's official Facebook page, created and confirmed 2026-12-08. Like
+    // contact.email above, this is the FALLBACK, so it is what renders if the
+    // content sheet is ever unreachable — it should match what the sheet says
+    // rather than lagging behind it. Set `social.facebook` in the sheet too.
+    //
+    // The `profile.php?id=` form is the page's canonical URL until PMAFI claims
+    // a vanity handle; the query string is preserved by safeHttpUrl, so it
+    // links correctly as it stands. If a handle is set later, change it in BOTH
+    // the sheet and here — Facebook keeps the numeric URL working, so a stale
+    // copy here fails silently rather than visibly.
+    facebook: "https://www.facebook.com/profile.php?id=61597338209195",
+    // Hidden until PMAFI confirms whether there is an Instagram account.
     instagram: "",
   },
   // Confirmed by PMAFI. These are the FALLBACK, so they are what renders if the

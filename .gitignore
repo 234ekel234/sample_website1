@@ -45,3 +45,9 @@ next-env.d.ts
 
 # rendered email previews (npm run preview:email)
 /.preview
+
+# The assembled handover package (./handover/build-package.sh). Generated, ~32MB,
+# and it contains a git bundle of this repository — committing it would nest a
+# copy of the history inside the history. The SOURCES in handover/ are tracked;
+# only the build output is not.
+/handover/dist/

@@ -46,13 +46,20 @@ today", and for the pending items it means "stay hidden".
 | 8 | `contact.email` | PMAFI_PMA@yahoo.com |
 | 9 | `contact.phone` | *(blank until confirmed)* |
 | 10 | `contact.address` | Fort del Pilar, Baguio City, Philippines |
-| 11 | `social.facebook` | *(blank until confirmed)* |
+| 11 | `social.facebook` | https://www.facebook.com/profile.php?id=61597338209195 |
 | 12 | `social.instagram` | *(blank until confirmed)* |
-| 13 | `payment.bank.name` | *(blank until confirmed)* |
-| 14 | `payment.bank.account_name` | *(blank until confirmed)* |
-| 15 | `payment.bank.account_number` | *(blank until confirmed)* |
-| 16 | `payment.gcash.name` | *(blank until confirmed)* |
-| 17 | `payment.gcash.number` | *(blank until confirmed)* |
+| 13 | `payment.bank.name` | *(blank — the code fallback supplies it)* |
+| 14 | `payment.bank.account_name` | *(blank — the code fallback supplies it)* |
+| 15 | `payment.bank.account_number` | *(blank — the code fallback supplies it)* |
+| 16 | `payment.gcash.name` | *(blank — the code fallback supplies it)* |
+| 17 | `payment.gcash.number` | *(blank — the code fallback supplies it)* |
+
+The payment keys are **confirmed** (2026-08-17 and after) but deliberately left
+blank in the sheet: the values live in the code fallback, which is what renders
+when a key is empty. Filling them in is optional and changes nothing — but if
+you do, the sheet wins, so type them exactly. The account number keeps its
+hyphens on purpose; punctuation is the one thing Google Sheets cannot read as a
+number, so it cannot lose the leading zero.
 
 **Row numbers are for convenience only** — the sheet is read as key/value
 pairs, so a key works wherever it sits and rows may be added in any order. The
