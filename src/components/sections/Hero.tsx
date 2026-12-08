@@ -93,8 +93,25 @@ export default function Hero() {
           text leaves a seam running down the photograph; an eased left-to-right
           fade has no edge to notice. It is opaque at the left margin and gone
           by ~70%, which is what keeps the headline on near-solid navy while the
-          crest stays legible. */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0a1628] via-[#0a1628]/85 via-35% to-transparent to-70%" />
+          crest stays legible.
+
+          THE STOPS ARE RESPONSIVE, AND THAT IS THE WHOLE POINT. A percentage is
+          measured against the viewport, but the text is not: the lede is
+          `max-w-xl` inside a `max-w-7xl` container, so on a desktop it occupies
+          about 45% of the width and never leaves the protected zone — while at
+          390px it runs from 24px to 366px, which is 94% of the screen. The
+          desktop stops therefore left the last third of every mobile line
+          sitting on bare photograph, and the frame has a white flag and a
+          serving officer's face exactly there; `text-slate-200/90` over a lit
+          flag is the worst case on the page. Measured on a real mobile
+          viewport, not inferred from a narrowed desktop window, which does not
+          reproduce it.
+
+          So mobile gets a scrim that is solid for longer and clears later, and
+          `sm:` restores the desktop stops. Verify any change to these numbers at
+          390x844 with the copy visible — the failure is invisible at desktop
+          widths. */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0a1628] via-[#0a1628]/85 via-55% to-transparent to-95% sm:via-35% sm:to-70%" />
 
       {/* Vertical seating: a little weight at the top so the transparent navbar
           has something to sit on, and the usual bottom vignette. */}
