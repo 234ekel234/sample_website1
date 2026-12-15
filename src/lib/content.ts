@@ -297,9 +297,6 @@ const FALLBACK: SiteContent = {
   // NO DEFAULT ANNOUNCEMENT, deliberately — see the note on the interface. A
   // blank text hides the strip entirely, so the site ships with none and staff
   // raise one by typing in `announcement.text`.
-  // NO DEFAULT ANNOUNCEMENT, deliberately — see the note on the interface. A
-  // blank text hides the strip entirely, so the site ships with none and staff
-  // raise one by typing in `announcement.text`.
   announcement: { text: "", href: "", label: "" },
   // Confirmed by PMAFI. These are the FALLBACK, so they are what renders if the
   // content sheet is ever unreachable — and, for the keys the sheet leaves
