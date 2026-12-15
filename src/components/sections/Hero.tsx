@@ -39,7 +39,15 @@ export default function Hero() {
        the bar taller again — a larger seal, a third line of brand text — has
        to be checked against this number, on a short viewport where the content
        overflows rather than a desktop one where it never reaches the top. */
-    <section className="relative flex min-h-screen items-center overflow-hidden bg-[#0a1628] py-32">
+    /* The announcement strip, when one is running, makes the fixed header
+       taller than the 128px above — so its height is added to the top padding
+       rather than left to collide with the eyebrow. --announce-h is 0px
+       whenever no announcement is set, which is the usual case, so this is the
+       same py-32 as before until staff raise one. See globals.css. */
+    <section
+      className="relative flex min-h-screen items-center overflow-hidden bg-[#0a1628] py-32"
+      style={{ paddingTop: "calc(8rem + var(--announce-h))" }}
+    >
       {/* THE PHOTOGRAPH, AND WHY THE DECORATION THAT WAS HERE IS GONE.
           This section previously drew its own atmosphere — the Foundation's
           seal sunk to 6%, a diagonal gold pattern, three drifting blurred

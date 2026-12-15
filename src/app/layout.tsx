@@ -10,6 +10,8 @@ import StructuredData from "@/components/StructuredData";
 import Analytics from "@/components/Analytics";
 import { ConsentProvider } from "@/components/ConsentProvider";
 import CookieNotice from "@/components/CookieNotice";
+import AnnouncementBar from "@/components/AnnouncementBar";
+import { announceScript, announcementId } from "@/lib/announcement";
 import { SITE_URL } from "@/lib/site";
 
 const SITE_NAME = "PMAFI — Philippine Military Academy Foundation, Inc.";
@@ -84,16 +86,43 @@ export default async function RootLayout({
 }>) {
   // The assistant's contact channels and approved answers both come from the
   // staff-editable sheet; blank values are hidden rather than guessed.
-  const [{ contact, social }, faqs] = await Promise.all([
+  const [{ contact, social, announcement }, faqs] = await Promise.all([
     getContent(),
     getFaqs(),
   ]);
+
+  // Derived here, from the text that is actually about to render, so the
+  // script's id and the strip's id cannot disagree — and so neither depends on
+  // which path getContent took to produce the text.
+  const announceId = announcementId(announcement.text);
 
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // The announcement script below stamps data-announce onto this element
+      // BEFORE React hydrates, which is the whole point of it — so the server
+      // HTML and the client DOM differ here by design and React logs a
+      // hydration mismatch without it. Scoped to <html>'s own attributes; it
+      // does not reach any child, so nothing else can hide a real mismatch
+      // behind it.
+      suppressHydrationWarning
     >
+      <head>
+        {/* BLOCKING, AND BEFORE PAINT. This stamps data-announce="on" onto
+            <html> only for a visitor who has not dismissed this exact
+            announcement, so the strip never appears for a frame and then
+            vanishes — it sits at the very top, which would make that flash the
+            first thing a returning visitor sees. It also sets the clearance
+            the heroes read through --announce-h, which has to be right on the
+            first paint rather than after an effect. Rendered only when there
+            is an announcement, so the usual case ships no script at all. */}
+        {announceId && (
+          <script
+            dangerouslySetInnerHTML={{ __html: announceScript(announceId) }}
+          />
+        )}
+      </head>
       <body className="flex min-h-full flex-col">
         {/* The consent answer is read once here and shared, so the analytics
             script, the notice and the footer's "Cookie settings" cannot
@@ -105,7 +134,16 @@ export default async function RootLayout({
               before the whole page rather than after it. It is `fixed`, so
               its position on screen is unaffected. */}
           <CookieNotice />
-          <Navbar />
+          <Navbar
+            announcement={
+              <AnnouncementBar
+                text={announcement.text}
+                href={announcement.href}
+                label={announcement.label}
+                id={announceId}
+              />
+            }
+          />
           {children}
           <Footer />
           <FloatingChat

@@ -64,7 +64,13 @@ export default function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section className="relative flex min-h-[60vh] items-center justify-center overflow-hidden bg-[#0a1628] pt-28">
+    /* pt-28 is navbar clearance, and it has only ~8px of slack — so the
+       announcement strip's height is added rather than assumed to fit.
+       --announce-h is 0px when no announcement is running. See globals.css. */
+    <section
+      className="relative flex min-h-[60vh] items-center justify-center overflow-hidden bg-[#0a1628] pt-28"
+      style={{ paddingTop: "calc(7rem + var(--announce-h))" }}
+    >
       {/* Depth wash */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(125%_125%_at_50%_-10%,#16294d_0%,#0a1628_45%,#070f1d_100%)]" />
 

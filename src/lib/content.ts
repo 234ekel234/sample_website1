@@ -26,6 +26,7 @@
 //   dues.regular          dues.associate        dues.affiliate
 //   finance.email         finance.phone         finance.name
 //   form.donation         form.correction       form.contact
+//   announcement.text     announcement.link     announcement.label
 //
 // The dues values are free text, so staff control the wording as well as the
 // figure — "₱2,000 / year", "₱20,000 one-time", "By arrangement" are all valid.
@@ -80,6 +81,32 @@ export interface SiteContent {
     /** Empty until PMAFI confirms — blank links are not rendered. */
     facebook: string;
     instagram: string;
+  };
+  /**
+   * The site-wide announcement strip above the navigation.
+   *
+   * BLANK TEXT MEANS NO STRIP AT ALL — the same rule every other content key
+   * follows, and the reason there is no announcement in FALLBACK. An
+   * announcement is the one kind of copy that is certain to go stale: a default
+   * baked into the code would outlive whatever it announced and need a deploy
+   * to take down, which is exactly the position staff must never be left in.
+   *
+   * THE ID IS NOT A FIELD HERE, and that is deliberate. A dismissal is
+   * recorded against an id derived from the text — change the wording and the
+   * strip returns for everyone, including those who dismissed the last one,
+   * which is what staff would expect from "I posted a new announcement" and
+   * needs no extra column for somebody to forget to bump.
+   *
+   * It was briefly stored alongside the text, and that was wrong: `getContent`
+   * returns FALLBACK outright when the sheet is unset or unreachable, so the
+   * stored id bypassed derivation on exactly those paths and came back empty
+   * while the text was not. A derived value that lives beside its source can
+   * disagree with it. Call `announcementId(text)` at the point of use instead.
+   */
+  announcement: {
+    text: string;
+    href: string;
+    label: string;
   };
   payment: {
     bankName: string;
@@ -267,6 +294,13 @@ const FALLBACK: SiteContent = {
     // Hidden until PMAFI confirms whether there is an Instagram account.
     instagram: "",
   },
+  // NO DEFAULT ANNOUNCEMENT, deliberately — see the note on the interface. A
+  // blank text hides the strip entirely, so the site ships with none and staff
+  // raise one by typing in `announcement.text`.
+  // NO DEFAULT ANNOUNCEMENT, deliberately — see the note on the interface. A
+  // blank text hides the strip entirely, so the site ships with none and staff
+  // raise one by typing in `announcement.text`.
+  announcement: { text: "", href: "", label: "" },
   // Confirmed by PMAFI. These are the FALLBACK, so they are what renders if the
   // content sheet is ever unreachable — and, for the keys the sheet leaves
   // blank, what renders today.
@@ -518,6 +552,10 @@ export async function getContent(): Promise<SiteContent> {
     map.set(key, String(raw ?? ""));
   }
 
+  // Read once: the text is both the strip's copy and the input to its id, and
+  // deriving the id from a second `pick` would let the two disagree.
+  const announcementText = pick(map, "announcement.text", FALLBACK.announcement.text);
+
   return {
     chairman: pickMessage(map, "chairman", FALLBACK.chairman),
     president: pickMessage(map, "president", FALLBACK.president),
@@ -529,6 +567,12 @@ export async function getContent(): Promise<SiteContent> {
     social: {
       facebook: pickUrl(map, "social.facebook", FALLBACK.social.facebook),
       instagram: pickUrl(map, "social.instagram", FALLBACK.social.instagram),
+    },
+    announcement: {
+      text: announcementText,
+      // A link is optional; the strip is still worth showing without one.
+      href: pickUrl(map, "announcement.link", FALLBACK.announcement.href),
+      label: pick(map, "announcement.label", FALLBACK.announcement.label),
     },
     payment: {
       bankName: pick(map, "payment.bank.name", FALLBACK.payment.bankName),

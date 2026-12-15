@@ -92,7 +92,22 @@ const getScrolled = () => window.scrollY > SOLID_AFTER_PX;
 /** The server has no scroll position; the bar starts transparent over the hero. */
 const getServerScrolled = () => false;
 
-export default function Navbar() {
+/**
+ * `announcement` is a SLOT, filled by the layout, not something this component
+ * fetches. The strip's copy comes from the content sheet, which is a
+ * server-only read, and this is a client component — so the rendered strip is
+ * passed in rather than the data. It sits INSIDE the fixed header on purpose:
+ * one fixed element means the strip cannot drift out of step with the bar
+ * beneath it, and showing or hiding it moves nothing in the document flow,
+ * because nothing in the flow ever reserved space for a fixed header. What it
+ * does change is how much vertical room the header occupies over a hero, which
+ * is what --announce-h in globals.css exists to account for.
+ */
+export interface NavbarProps {
+  announcement?: React.ReactNode;
+}
+
+export default function Navbar({ announcement }: NavbarProps) {
   const scrolled = useSyncExternalStore(
     subscribeToScroll,
     getScrolled,
@@ -150,6 +165,7 @@ export default function Navbar() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
+      {announcement}
       <nav
         ref={navRef}
         className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5"

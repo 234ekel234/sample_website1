@@ -11,6 +11,7 @@ const EMPTY: SiteContent = {
   president: { name: "", title: "", body: [] },
   contact: { email: "", phone: "", address: "" },
   social: { facebook: "", instagram: "" },
+  announcement: { text: "", href: "", label: "" },
   payment: {
     bankName: "",
     bankAccountName: "",

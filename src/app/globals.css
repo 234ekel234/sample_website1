@@ -208,6 +208,58 @@
   animation: drift-slow 20s ease-in-out infinite;
 }
 
+/* ---------------------------------------------------------------------------
+   THE ANNOUNCEMENT STRIP, AND THE NAVBAR CLEARANCE IT CHANGES.
+
+   The strip is rendered by the server whenever the content sheet holds an
+   announcement, and hidden here unless a blocking script in <head> has stamped
+   data-announce="on" onto <html>. That script runs before first paint and only
+   for a visitor who has not dismissed this particular message, which is what
+   stops the strip appearing for a frame and then vanishing. See
+   AnnouncementBar.tsx.
+
+   --announce-h IS LOAD-BEARING, NOT DECORATION. The navbar is `fixed` and
+   transparent, so nothing in the layout reserves room for it and the top
+   padding of a hero is the only thing keeping content out from under it.
+   AGENTS.md records the margins: the bar is ~96px on mobile and ~104px from
+   sm, against Hero's py-32 (128px) and PageHero's pt-28 (112px) — 24px and 8px
+   of slack respectively. A strip of ~44px therefore overruns BOTH, and the
+   first thing to collide is the gold eyebrow on a short viewport.
+
+   So the heroes add this variable to their own padding rather than carrying a
+   second hard-coded number that nobody would think to re-check. It is 0px when
+   there is no strip, which is the overwhelmingly common case, so the heroes are
+   unchanged until an announcement actually runs.
+
+   It is set on :root (not on the strip) precisely so the value exists even
+   though the strip is `display: none` — a hidden element cannot be measured,
+   and the padding has to be right on the very first paint.
+
+   The two heights differ because the text is allowed two lines on mobile and
+   one from sm; keep them in step with the line-clamp in AnnouncementBar.
+--------------------------------------------------------------------------- */
+:root {
+  --announce-h: 0px;
+}
+
+:root[data-announce="on"] {
+  --announce-h: 3.25rem;
+}
+
+@media (min-width: 640px) {
+  :root[data-announce="on"] {
+    --announce-h: 2.75rem;
+  }
+}
+
+.announce {
+  display: none;
+}
+
+:root[data-announce="on"] .announce {
+  display: block;
+}
+
 /* Animated gold gradient for headline accents */
 .text-gold-shimmer {
   background-image: linear-gradient(
