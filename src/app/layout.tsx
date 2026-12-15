@@ -108,7 +108,7 @@ export default async function RootLayout({
       // behind it.
       suppressHydrationWarning
     >
-      <head>
+      <body className="flex min-h-full flex-col">
         {/* BLOCKING, AND BEFORE PAINT. This stamps data-announce="on" onto
             <html> only for a visitor who has not dismissed this exact
             announcement, so the strip never appears for a frame and then
@@ -116,14 +116,22 @@ export default async function RootLayout({
             first thing a returning visitor sees. It also sets the clearance
             the heroes read through --announce-h, which has to be right on the
             first paint rather than after an effect. Rendered only when there
-            is an announcement, so the usual case ships no script at all. */}
+            is an announcement, so the usual case ships no script at all.
+
+            FIRST IN <body>, NOT IN A <head> OF OUR OWN. It was briefly the
+            latter, and that broke the whole site: the App Router builds <head>
+            itself, and a manual one fought it badly enough that the injected
+            STYLESHEET went missing — which took every `position: relative` with
+            it, so each `fill` image on the site reported a static parent. The
+            page rendered unstyled. A plain script element here is parsed and
+            executed before any markup below it, so the attribute is set long
+            before the strip is painted and nothing flashes. A script is not a
+            rendered box, so it costs this flex column nothing. */}
         {announceId && (
           <script
             dangerouslySetInnerHTML={{ __html: announceScript(announceId) }}
           />
         )}
-      </head>
-      <body className="flex min-h-full flex-col">
         {/* The consent answer is read once here and shared, so the analytics
             script, the notice and the footer's "Cookie settings" cannot
             disagree about it. It wraps everything because the footer control
