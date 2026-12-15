@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Mail, Phone, MessageSquare } from "lucide-react";
+import { FacebookIcon, InstagramIcon } from "@/components/ui/SocialIcons";
 
 // Contact channels come from the staff-editable content sheet.
 //
@@ -10,9 +11,18 @@ import { Mail, Phone, MessageSquare } from "lucide-react";
 // Hiding it left visitors unable to tell whether the Foundation has no phone
 // number or simply hasn't published one. We still never publish a guessed value
 // — the moment the sheet has a real number, this becomes a live tel: link.
+//
+// SOCIAL LINKS ARE THE OPPOSITE: BLANK MEANS HIDDEN, not "Coming soon". The
+// distinction is whether the Foundation is known to have the thing. PMAFI
+// certainly has a telephone, so withholding the number is a gap worth naming;
+// it may simply have no Instagram, and promising one it has never intended to
+// open would be inventing a commitment. This matches the footer, which has
+// always rendered only the links that exist.
 export interface ContactDetailsContentProps {
   email: string;
   phone: string;
+  facebook: string;
+  instagram: string;
 }
 
 // NO RESPONSE-TIME PROMISE. "Response within 24 hours" was a commitment the
@@ -31,7 +41,18 @@ const expectations = [
 export default function ContactDetailsContent({
   email,
   phone,
+  facebook,
+  instagram,
 }: ContactDetailsContentProps) {
+  const socials = [
+    ...(facebook
+      ? [{ icon: FacebookIcon, label: "Facebook", href: facebook }]
+      : []),
+    ...(instagram
+      ? [{ icon: InstagramIcon, label: "Instagram", href: instagram }]
+      : []),
+  ];
+
   const channels = [
     {
       icon: Mail,
@@ -135,6 +156,51 @@ export default function ContactDetailsContent({
                 );
               })}
             </div>
+
+            {/* FOLLOW THE FOUNDATION.
+                Sits under the channels rather than beside them because it is
+                not a way to reach PMAFI — it is a way to hear from it, and a
+                visitor who came here to ask a question should meet the inbox
+                first. The whole block disappears when no social link is set,
+                which is what it did on this page until PMAFI opened the
+                Facebook page: an empty "Follow us" heading over nothing reads
+                as a site that has lost its links.
+
+                target="_blank" with rel="noreferrer" — these are the only
+                off-site links on the page, and a visitor mid-enquiry should not
+                lose the contact details to a social tab. */}
+            {socials.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.5, delay: 0.45 }}
+                className="mt-10 border-t border-slate-200 pt-8"
+              >
+                <p className="text-xs font-semibold uppercase tracking-widest text-slate-500">
+                  Follow the Foundation
+                </p>
+                <p className="mt-2 text-sm text-slate-500">
+                  News of the Foundation&apos;s work, the programmes it funds,
+                  and announcements for members and alumni.
+                </p>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {socials.map(({ icon: Icon, label, href }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group inline-flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3 text-sm font-semibold text-slate-900 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C8A951]/40 hover:bg-white hover:shadow-[0_18px_40px_-18px_rgba(27,42,74,0.35)]"
+                    >
+                      <span className="text-[#1B2A4A] transition-colors group-hover:text-[#C8A951]">
+                        <Icon size={18} />
+                      </span>
+                      {label}
+                    </a>
+                  ))}
+                </div>
+              </motion.div>
+            )}
           </motion.div>
 
           {/* What to expect */}

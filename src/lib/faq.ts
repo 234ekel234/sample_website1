@@ -198,6 +198,27 @@ const FALLBACK: FaqEntry[] = [
     linkHref: "/contact",
   },
   {
+    question: "Is the Foundation on social media?",
+    answer:
+      // THE URL IS DELIBERATELY NOT REPEATED HERE, and this is the same rule
+      // the header of this file states for the bank account and the dues: the
+      // address lives in the content sheet under `social.facebook`, and a copy
+      // in this file would be a second place to update and the one to forget.
+      // It matters more than for a figure — PMAFI has not claimed a vanity
+      // handle, so the page is a numeric profile.php URL that WILL change if it
+      // ever does, and Facebook keeps the old form working, so a stale copy
+      // here would fail silently rather than visibly. The contact page prints
+      // the live value, so pointing there is always current.
+      //
+      // "Facebook" is named rather than left as "social media" because that is
+      // what somebody types. The answer stays true if an Instagram account
+      // follows: the contact page renders whatever the sheet holds.
+      "Yes — the Foundation has an official Facebook page, carrying news of its work, updates on the programmes it funds, and announcements for members and alumni. The Contact page links to it, and so does the footer of every page.",
+    keywords: ["facebook", "social media", "social", "follow", "page", "instagram", "online", "posts", "updates"],
+    linkLabel: "Find us on Facebook",
+    linkHref: "/contact",
+  },
+  {
     question: "Is my information kept private?",
     answer:
       "Yes. The member roster is held privately and is never published on the website. When you check your status, only your own record is shown, and the digital ID card is generated in your browser without your photo being uploaded.",
