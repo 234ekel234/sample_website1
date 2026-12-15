@@ -1,0 +1,14 @@
+{
+  "name": "pmafi-message-card",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Renders a formal PMAFI statement as a Facebook-ready graphic.",
+  "scripts": {
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "^5.0.0",
+    "@fontsource/libre-franklin": "^5.0.0",
+    "playwright": "^1.49.0"
+  }
+}

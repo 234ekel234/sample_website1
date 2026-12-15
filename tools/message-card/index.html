@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PMAFI — Christmas and New Year Message</title>
+
+<!--
+  Edit CONFIG below, then run `npm run render`.
+
+  The body text lives here too, as an array of paragraphs. render.js may split
+  it across two pages if it cannot be made to fit on one, which is why it is an
+  array rather than a block of markup.
+-->
+<script>
+const CONFIG = {
+  CHAIRMAN_NAME: "Leo Angelo D. Leuterio",
+  CHAIRMAN_CLASS: "",                        // e.g. "PMA Class '77" — blank hides the line
+  DATE_LINE: "15 DECEMBER 2026",
+  LOGO: "assets/logo.png",
+
+  ORGANISATION: "PMA Foundation, Inc.",
+  TITLE: "Christmas and New Year Message",
+  SUBTITLE: "Delivered at the Foundation’s last Regular Board Meeting for 2026.",
+  ROLE: "Chairman, PMA Foundation, Inc.",
+
+  BODY: [
+    "Distinguished members of the Board of Trustees, our dear guests and representatives from our fellow foundations, our friends from the Philippine Military Academy Alumni Association, Inc. (PMAAAI), ladies and gentlemen:",
+    "As we gather for our last Regular Board Meeting for 2026, I would like to take this opportunity to extend my warmest Christmas greetings and best wishes for a prosperous New Year to everyone.",
+    "Christmas is a season of gratitude, generosity, and hope. It reminds us that the greatest gifts are not necessarily those we receive, but those we give to others. It is also a fitting occasion to reflect on the work we have accomplished and the lives we have touched through our respective organizations.",
+    "For the PMA Foundation, this year has been another opportunity to reaffirm our commitment to the institution that brings us together—the Philippine Military Academy. Our mission goes beyond providing assistance. It is about investing in people, strengthening the institution, and helping develop the next generation of leaders of our Armed Forces.",
+    "We recognize that this mission cannot be accomplished by one organization alone. That is why the presence of our colleagues from other foundations and the PMAAAI is especially meaningful. Our respective organizations may have different programs and approaches, but we share a common purpose: to support the Academy, uplift its community, and contribute to the continuing development of our cadets, faculty, and the men and women who serve our country.",
+    "I believe that there is much more we can accomplish if we strengthen our partnerships, complement one another’s initiatives, and work together rather than work separately. Let us make our collective efforts greater than the sum of our individual contributions.",
+    "As we welcome 2027, may we carry forward not only the accomplishments of the past year but also a renewed sense of purpose. Let us continue to be guided by the spirit of service, generosity, and solidarity that has always defined the PMA community.",
+    "To our trustees, officers, partners, and supporters, thank you for your dedication, confidence, and continued commitment. To our guests, thank you for joining us and for sharing in this important mission.",
+    "May the coming year bring us stronger partnerships, meaningful accomplishments, good health, and renewed opportunities to serve.",
+    "Merry Christmas to everyone, and a blessed, peaceful, and prosperous New Year!",
+    "Thank you, and God bless us all."
+  ]
+};
+</script>
+
+<style>
+  /* Fonts are local files, copied from the @fontsource packages into
+     assets/fonts/ — nothing is fetched at render time, so this works offline
+     and cannot silently fall back to a system face mid-render. */
+  @font-face {
+    font-family: "EB Garamond";
+    src: url("assets/fonts/eb-garamond-latin-400-normal.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: block;
+  }
+  @font-face {
+    font-family: "EB Garamond";
+    src: url("assets/fonts/eb-garamond-latin-400-italic.woff2") format("woff2");
+    font-weight: 400; font-style: italic; font-display: block;
+  }
+  @font-face {
+    font-family: "EB Garamond";
+    src: url("assets/fonts/eb-garamond-latin-600-normal.woff2") format("woff2");
+    font-weight: 600; font-style: normal; font-display: block;
+  }
+  @font-face {
+    font-family: "Libre Franklin";
+    src: url("assets/fonts/libre-franklin-latin-400-normal.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: block;
+  }
+  @font-face {
+    font-family: "Libre Franklin";
+    src: url("assets/fonts/libre-franklin-latin-600-normal.woff2") format("woff2");
+    font-weight: 600; font-style: normal; font-display: block;
+  }
+  @font-face {
+    font-family: "Libre Franklin";
+    src: url("assets/fonts/libre-franklin-latin-700-normal.woff2") format("woff2");
+    font-weight: 700; font-style: normal; font-display: block;
+  }
+
+  :root {
+    --navy: #0b1f3a;
+    --navy-soft: #1b2f4d;
+    --gold: #b08d3c;
+    --gold-soft: #c7a765;
+    --paper: #fbf8f1;
+    --paper-deep: #f3eee2;
+
+    --margin: 90px;
+    --body-size: 24px;
+    /* Canvas height. render.js sets this from its PAGE_H so the sheet, the
+       anchored signature and the fit measurement cannot disagree about how
+       tall the page is. */
+    --page-h: 1350px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1080px;
+    background: #fff;
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .page {
+    position: relative;
+    width: 1080px;
+    height: var(--page-h);
+    overflow: hidden;
+    background: var(--paper);
+    /* Subtle paper tone: two very soft radial washes plus a fine diagonal
+       weave. All CSS — no image files, so the render stays self-contained. */
+    background-image:
+      radial-gradient(120% 90% at 18% 6%, #ffffff 0%, rgba(255,255,255,0) 55%),
+      radial-gradient(110% 80% at 85% 98%, var(--paper-deep) 0%, rgba(243,238,226,0) 60%),
+      repeating-linear-gradient(45deg, rgba(11,31,58,0.014) 0 1px, rgba(255,255,255,0) 1px 3px),
+      repeating-linear-gradient(-45deg, rgba(11,31,58,0.012) 0 1px, rgba(255,255,255,0) 1px 4px);
+  }
+
+  /* The restrained holiday touch: a double gold rule framing the sheet.
+     Outer hairline, inner heavier, classic engraved-certificate proportion. */
+  .frame-outer {
+    position: absolute;
+    inset: 34px;
+    border: 1.5px solid var(--gold);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .frame-inner {
+    position: absolute;
+    inset: 42px;
+    border: 0.75px solid var(--gold);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .content {
+    position: relative;
+    padding: var(--margin);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .logo {
+    height: 150px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+  /* Shown only when the logo file is missing — render.js logs a warning too. */
+  .logo-fallback {
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    background: #d8d8d8;
+    display: block;
+  }
+
+  .org {
+    margin-top: 22px;
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 31px;
+    line-height: 1.15;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--navy);
+    /* letter-spacing adds a trailing gap; nudge back so it reads centred. */
+    text-indent: 0.15em;
+  }
+
+  .title {
+    margin-top: 12px;
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    text-indent: 0.2em;
+  }
+
+  /* Thin gold rule with a small diamond at its centre — the one ornament.
+     A sprig or star would read as decoration; a rule reads as letterhead. */
+  .rule {
+    margin-top: 20px;
+    width: 300px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .rule::before, .rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(176,141,60,0), var(--gold), rgba(176,141,60,0));
+  }
+  .diamond {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .date {
+    margin-top: 16px;
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-indent: 0.22em;
+  }
+
+  .subtitle {
+    margin-top: 14px;
+    font-family: "EB Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.4;
+    color: #5c5340;
+    max-width: 720px;
+  }
+
+  .body {
+    margin-top: 30px;
+    width: 100%;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: none;
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: var(--body-size);
+    line-height: 1.45;
+    color: var(--navy);
+  }
+  .body p + p { margin-top: calc(var(--body-size) * 0.62); }
+  /* The salutation and the closing exclamations read better unjustified —
+     a short last line stretched across the column looks like a mistake. */
+  .body p.flush { text-align: left; }
+
+  .sign {
+    margin-top: 38px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .sign-rule {
+    width: 230px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+    margin-bottom: 16px;
+  }
+  .sign-name {
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy);
+    text-indent: 0.1em;
+  }
+  .sign-class {
+    margin-top: 5px;
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 18px;
+    color: var(--gold);
+  }
+  .sign-role {
+    margin-top: 4px;
+    font-family: "EB Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--navy-soft);
+  }
+
+  /* THE CLOSING SHEET ANCHORS ITS SIGNATURE TO THE FOOT.
+     The tail of a message is always shorter than a full page, so page two
+     ended its text around two-thirds down and left a band of blank paper
+     below — which reads as a render that ran out rather than as a closing
+     page. On a real letter the signature sits near the bottom of the last
+     sheet, so that is where it goes: the text still flows from the top, and
+     the leftover space falls between the two, where it looks like margin.
+     Applied only for the final render, after the fit has been measured on the
+     natural height. */
+  .page.anchor-sign .content {
+    height: var(--page-h);
+    padding-bottom: 112px;
+  }
+  .page.anchor-sign .sign { margin-top: auto; }
+
+  /* Page 2 of a split: no masthead, just a continuation marker so the sheet
+     still reads as part of the same document. */
+  .contd {
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-indent: 0.22em;
+    margin-bottom: 4px;
+  }
+  .page-mark {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 58px;
+    text-align: center;
+    font-family: "Libre Franklin", system-ui, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: rgba(11,31,58,0.38);
+  }
+</style>
+</head>
+<body>
+  <div class="page" id="page">
+    <div class="frame-outer"></div>
+    <div class="frame-inner"></div>
+    <div class="content" id="content"></div>
+    <div class="page-mark" id="pageMark" hidden></div>
+  </div>
+
+<script>
+/**
+ * Build the sheet. render.js calls window.buildPage(opts) so it can re-render
+ * at different body sizes while measuring, and build either a single page or
+ * one half of a two-page split.
+ *
+ *   opts.paragraphs  — indices of CONFIG.BODY to show
+ *   opts.header      — show the masthead (logo, org, title, rule, date, subtitle)
+ *   opts.signature   — show the signature block
+ *   opts.pageMark    — e.g. "Page 1 of 2", or "" for none
+ *   opts.logoOk      — false renders the grey circle placeholder
+ */
+function buildPage(opts) {
+  const c = document.getElementById("content");
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const parts = [];
+
+  if (opts.header) {
+    parts.push(
+      opts.logoOk
+        ? `<img class="logo" src="${CONFIG.LOGO}" alt="">`
+        : `<div class="logo-fallback"></div>`
+    );
+    parts.push(`<div class="org">${esc(CONFIG.ORGANISATION)}</div>`);
+    parts.push(`<div class="title">${esc(CONFIG.TITLE)}</div>`);
+    parts.push(`<div class="rule"><span class="diamond"></span></div>`);
+    if (CONFIG.DATE_LINE) parts.push(`<div class="date">${esc(CONFIG.DATE_LINE)}</div>`);
+    if (CONFIG.SUBTITLE) parts.push(`<div class="subtitle">${esc(CONFIG.SUBTITLE)}</div>`);
+  } else {
+    parts.push(`<div class="contd">${esc(CONFIG.TITLE)} — continued</div>`);
+    parts.push(`<div class="rule"><span class="diamond"></span></div>`);
+  }
+
+  // The salutation (first paragraph) and the two closing lines are set flush
+  // left; justifying a short line stretches its words across the column.
+  const flush = new Set([0, CONFIG.BODY.length - 2, CONFIG.BODY.length - 1]);
+  const paras = opts.paragraphs
+    .map((i) => `<p class="${flush.has(i) ? "flush" : ""}">${esc(CONFIG.BODY[i])}</p>`)
+    .join("");
+  parts.push(`<div class="body">${paras}</div>`);
+
+  if (opts.signature) {
+    parts.push(
+      `<div class="sign">` +
+        `<div class="sign-rule"></div>` +
+        `<div class="sign-name">${esc(CONFIG.CHAIRMAN_NAME)}</div>` +
+        (CONFIG.CHAIRMAN_CLASS ? `<div class="sign-class">${esc(CONFIG.CHAIRMAN_CLASS)}</div>` : "") +
+        `<div class="sign-role">${esc(CONFIG.ROLE)}</div>` +
+      `</div>`
+    );
+  }
+
+  c.innerHTML = parts.join("");
+
+  // Only the final render of a closing sheet anchors its signature; the fit
+  // is measured on the natural height, which a forced 1350px would mask.
+  document.getElementById("page").classList.toggle("anchor-sign", !!opts.anchorSignature);
+
+  const mark = document.getElementById("pageMark");
+  if (opts.pageMark) { mark.hidden = false; mark.textContent = opts.pageMark; }
+  else { mark.hidden = true; mark.textContent = ""; }
+}
+
+/**
+ * Apply a body size and report how tall the sheet's content really is.
+ *
+ * MEASURES THE CONTENT BOX, not the page. The earlier version toggled `.page`
+ * to `height: auto`, read its `scrollHeight` and put it back — and that
+ * silently under-reported: at 24px on a 1854px canvas it returned exactly
+ * 1854 while the content was in fact 2059 tall, so the fit check passed and
+ * the signature and final paragraph were cropped off the bottom of the PNG.
+ * A measurement that can return the container's own height is worthless for
+ * deciding whether the contents fit inside it.
+ *
+ * `.content` is in normal flow and never clipped, so its border-box height is
+ * the honest number whatever the page is doing around it. Ceil, because a
+ * fractional overflow is still an overflow.
+ */
+function measure(sizePx) {
+  document.documentElement.style.setProperty("--body-size", sizePx + "px");
+  const content = document.getElementById("content");
+  return Math.ceil(content.getBoundingClientRect().height);
+}
+
+window.buildPage = buildPage;
+window.measure = measure;
+window.CONFIG = CONFIG;
+</script>
+</body>
+</html>
