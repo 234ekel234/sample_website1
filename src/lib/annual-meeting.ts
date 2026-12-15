@@ -149,7 +149,7 @@ export const ANNUAL_MEETING = {
       paragraphs: [
         "Election ballots with the names of not more than 14 candidates will be distributed personally to the members or their representatives from 05 February 2027 to 26 February 2027.",
         `An accomplished ballot may be submitted at the PMAFI office personally or sent individually by mail or any DICT-accredited private and/or messenger delivery service (not in bulk), or thru a personal email account to ${NOTICE_EMAIL} on or before 5:00 p.m. of Friday, 26 February 2027.`,
-        "Members who claim to have not received or to have lost or misplaced their ballots may request for a replacement ballot at the Board Room, PMA Alumni Center, Q.C. not later than 9:00 a.m. on Friday, 05 March 2027.",
+        "Members who claim to have not received or to have lost or misplaced their ballots may request for a replacement ballot at the Board Room, PMA Alumni Center, Camp Aguinaldo, Q.C. not later than 9:00 a.m. on Friday, 05 March 2027.",
       ],
     },
     {
